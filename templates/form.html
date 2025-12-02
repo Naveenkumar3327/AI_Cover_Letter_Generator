@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate {{ letter_type|title }} Letter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Generate {{ letter_type|title }} Letter</h1>
+        <form method="post">
+            {% for field in fields %}
+            <div class="form-group">
+                <label for="{{ field }}">{{ field.replace('_', ' ')|title }}:</label>
+                {% if 'date' in field %}
+                <input type="date" id="{{ field }}" name="{{ field }}" required>
+                {% elif 'time' in field %}
+                <input type="time" id="{{ field }}" name="{{ field }}" required>
+                {% else %}
+                <input type="text" id="{{ field }}" name="{{ field }}" required>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="generate-btn">Generate Letter</button>
+        </form>
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated {{ letter_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Generated {{ letter_name }}</h1>
+        <div class="letter">
+            <pre>{{ letter }}</pre>
+        </div>
+        <div class="download-options">
+            <form action="{{ url_for('download_txt', letter_type=letter_type) }}" method="post" style="display: inline;">
+                {% for field in data %}
+                <input type="hidden" name="{{ field }}" value="{{ data[field] }}">
+                {% endfor %}
+                <button type="submit" class="download-btn">Download as TXT</button>
+            </form>
+            <form action="{{ url_for('download_pdf', letter_type=letter_type.lower().replace(' ', '')) }}" method="post" style="display: inline;">
+                {% for field in data %}
+                <input type="hidden" name="{{ field }}" value="{{ data[field] }}">
+                {% endfor %}
+                <button type="submit" class="download-btn pdf">Download as PDF</button>
+            </form>
+        </div>
+        <a href="{{ url_for('home') }}" class="back-btn">Generate Another Letter</a>
+    </div>
+</body>
+</html>

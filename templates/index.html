@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumora - Professional Letter Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Lumora</h1>
+        <p class="subtitle">Generate Professional Letters with Ease</p>
+        <p class="description">Create formal letters for various purposes including leave, permission, on-duty, requests, complaints, and recommendations. Powered by AI for accuracy and professionalism.</p>
+        <button class="get-started-btn" onclick="showLetterTypes()">Get Started</button>
+        <div class="letter-types" id="letterTypes" style="display: none;">
+            <h2>Select Letter Type</h2>
+            {% for type_key, type_info in letter_types.items() %}
+            <a href="{{ url_for('form', letter_type=type_key) }}" class="letter-type-btn">{{ type_info.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <script>
+        function showLetterTypes() {
+            document.getElementById('letterTypes').style.display = 'block';
+            document.querySelector('.get-started-btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
